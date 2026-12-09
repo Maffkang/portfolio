@@ -8,9 +8,11 @@ import type { CaseAccordionItem } from "@/data/cases";
 export function CaseServicesAccordion({
   heading,
   items,
+  tone = "default",
 }: {
   heading: string;
   items: CaseAccordionItem[];
+  tone?: "default" | "subtle";
 }) {
   const [openTitle, setOpenTitle] = useState<string | null>(null);
 
@@ -23,7 +25,7 @@ export function CaseServicesAccordion({
         {items.map((item) => {
           const isOpen = openTitle === item.title;
           return (
-            <div key={item.title} className="bg-white">
+            <div key={item.title} className={tone === "subtle" ? "bg-[#fafafa]" : "bg-white"}>
               <button
                 type="button"
                 onClick={() => setOpenTitle(isOpen ? null : item.title)}

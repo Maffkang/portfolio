@@ -96,6 +96,29 @@ export type CasePortfolioSection = {
   items: CasePortfolioItem[];
 };
 
+export type CaseNavigationItem = {
+  id: string;
+  label: string;
+};
+
+export type CaseResearchItem = {
+  label?: string;
+  description: string;
+};
+
+export type CaseResearchSection = {
+  id: string;
+  title: string;
+  paragraphs?: string[];
+  items?: CaseResearchItem[];
+  ordered?: boolean;
+  table?: {
+    headers: [string, string];
+    rows: CaseResearchItem[];
+  };
+  image?: CaseImage;
+};
+
 export type CaseDetail = {
   tagline: string;
   role: string;
@@ -124,6 +147,10 @@ export type CaseDetail = {
   approachResultSection?: CaseApproachResultSection;
   /** "Результат" portfolio section: a heading + a list of expandable image-grid fields. */
   portfolioSection?: CasePortfolioSection;
+  /** Optional anchor navigation for long case pages. */
+  navigation?: CaseNavigationItem[];
+  /** Research and context sections shown before the solution. */
+  researchSections?: CaseResearchSection[];
 };
 
 type Content = {
@@ -196,6 +223,24 @@ const cycleSolutionImage: CaseImage = {
   src: "/images/cases/cycle/solution.webp",
   width: 1600,
   height: 836,
+};
+
+const cyclePosOverviewImage: CaseImage = {
+  src: "/images/cases/cycle/pos-overview.png",
+  width: 914,
+  height: 418,
+};
+
+const cycleRoleUiKitImage: CaseImage = {
+  src: "/images/cases/cycle/role-uikit.png",
+  width: 2694,
+  height: 1408,
+};
+
+const cycleCurrentSolutionImage: CaseImage = {
+  src: "/images/cases/cycle/current-solution-overview.png",
+  width: 3246,
+  height: 2288,
 };
 
 const cycleAccordionImages = {
@@ -377,6 +422,40 @@ const ruContent: Content = {
       role: roleLabel,
       tags: cycleTags,
       heroBanner: cycleHeroBanner,
+      navigation: [
+        { id: "cycle-overview", label: "Что такое Cycle Pos" },
+        { id: "cycle-role", label: "Моя роль" },
+        { id: "cycle-redesign", label: "Зачем нужен был редизайн" },
+        { id: "cycle-analysis", label: "Анализ текущего решения" },
+        { id: "cycle-business", label: "Цель для бизнеса" },
+        { id: "cycle-mission", label: "Миссия для пользователя" },
+        { id: "cycle-success", label: "Критерий успеха" },
+        { id: "cycle-hypotheses", label: "Формирование гипотез" },
+        { id: "cycle-design", label: "Дизайн обновлённой версии" },
+      ],
+      researchSections: [
+        { id: "cycle-overview", title: "Что такое Cycle Pos", paragraphs: ["Cycle pos — система для управления продажами и приёма платежей в торговых точках. С её помощью можно вести каталог товаров, оформлять продажи и заказы, принимать оплату разными способами и отслеживать операции. Данные синхронизируются с облачным кабинетом Cycle, где можно управлять устройствами, запасами и отчётами."], image: cyclePosOverviewImage },
+        { id: "cycle-role", title: "Моя роль", paragraphs: ["Я переработал ключевые флоу, пересобрал логику экранов и состояний, обновил визуальную систему и заложил более единый подход к компонентам через UI Kit.", "Дополнительно я спроектировал и внедрил новые продуктовые сценарии, связанные с чаевыми: добавил возможность настройки чаевых по умолчанию с привязкой к устройству и синхронизацией с личным кабинетом, реализовал чаевые как отдельную сущность в чеке и учёте. Проработал их отображение в детализации, отчётах и общей сумме, сценарии возвратов с чаевыми, кастомные значения, печать чеков и отдельный раздел в личном кабинете со статистикой и аналитикой.", "Также обновил процесс регистрации на кассе, упростив вход пользователя в систему, участвовал в доработке раздела учёта остатков и работе с модификаторами товаров, что помогло сделать повседневные операции более понятными и быстрыми."], image: cycleRoleUiKitImage },
+        { id: "cycle-redesign", title: "Зачем нужен был редизайн?", paragraphs: ["Cycle POS развивался, и вместе с ним росло количество сценариев. Старый интерфейс уже не справлялся: основные операции было сложно проходить быстро и последовательно. Нужно было упростить работу с продажами, оплатой, чеками, заказами и каталогом.", "Ещё одна задача заключалась в том, чтобы навести порядок в самой дизайн-системе. Хотелось уйти от разрозненных экранов и собрать основу, с которой продукт можно будет развивать дальше."] },
+        { id: "cycle-analysis", title: "Анализ текущего решения", paragraphs: ["Интерфейс складывался постепенно, поэтому экраны выглядели и работали по-разному. Не хватало понятной иерархии, часть функций и визуальных решений устарела, а продукт был рассчитан на старые размеры экранов.", "В дизайн-файлах тоже накопился беспорядок: дубли, старые версии и неактуальные элементы. Из-за этого было сложнее найти нужный экран и поддерживать единый стиль. Каждую новую задачу приходилось решать отдельно, хотя многие элементы можно было переиспользовать."], image: cycleCurrentSolutionImage },
+        { id: "cycle-business", title: "Цель для бизнеса", paragraphs: ["Сделать Cycle POS удобнее для ежедневной работы и проще в развитии. Пользователям важно быстро проводить операции, а команде нужна общая система, на которой можно собирать новые функции без постоянного пересмотра уже готовых решений."] },
+        { id: "cycle-mission", title: "Миссия для пользователя", paragraphs: ["Сотрудник торговой точки должен спокойно провести продажу: выбрать товары, принять оплату, выдать чек и при необходимости найти операцию или оформить возврат. Интерфейс должен помогать ему не терять время на поиски и сомнения."] },
+        { id: "cycle-success", title: "Критерий успеха", paragraphs: ["Главная проверка простая: сможет ли пользователь самостоятельно выполнить основные операции и не запутается ли по пути.", "Для этого можно сравнить старую и новую версии:"], table: { headers: ["Что проверяем", "Предлагаемый критерий"], rows: [
+          { label: "Простая продажа 1–3 товаров", description: "Медианное время до 45 секунд" },
+          { label: "Возврат по найденному чеку", description: "Медианное время до 90 секунд" },
+          { label: "Поиск операции по дате и сумме", description: "Медианное время до 20 секунд" },
+          { label: "Сценарий без подсказок", description: "Не менее 5 из 6 участников завершают каждую задачу самостоятельно, без критических ошибок" },
+          { label: "Онбординг и регистрация устройства", description: "Не менее 5 из 6 проходят сценарий самостоятельно; путь укладывается в предусмотренные 5–6 шагов" },
+          { label: "Актуальные экраны", description: "Все ключевые сценарии проверены на поддерживаемых устройствах; нет обрезанного текста, перекрытых элементов и недоступных действий" },
+          { label: "Использование UI Kit", description: "Не менее 90% повторяющихся элементов на проверенных экранах взяты из UI Kit; исключения зафиксированы" },
+        ] } },
+        { id: "cycle-hypotheses", title: "Формирование гипотез", ordered: true, items: [
+          { description: "Если разбить регистрацию и настройку устройства на понятные шаги, пользователи быстрее начнут работать с кассой." },
+          { description: "Если привести разделы и элементы интерфейса к единой логике, сотрудникам будет проще находить нужные операции." },
+          { description: "Если сократить лишние действия при продаже, кассир будет быстрее проводить оплату и реже ошибаться." },
+          { description: "Если отдельно показывать чаевые в чеке, итоговой сумме и возврате, пользователям будет проще понять, из чего сложилась сумма." },
+        ] },
+      ],
       introHeading: "Вводные",
       introRows: [
         [
@@ -755,6 +834,40 @@ const enContent: Content = {
       role: roleLabel,
       tags: cycleTags,
       heroBanner: cycleHeroBanner,
+      navigation: [
+        { id: "cycle-overview", label: "What is Cycle POS" },
+        { id: "cycle-role", label: "My role" },
+        { id: "cycle-redesign", label: "Why redesign?" },
+        { id: "cycle-analysis", label: "Review of the existing solution" },
+        { id: "cycle-business", label: "Business goal" },
+        { id: "cycle-mission", label: "User mission" },
+        { id: "cycle-success", label: "Success criteria" },
+        { id: "cycle-hypotheses", label: "Forming hypotheses" },
+        { id: "cycle-design", label: "Updated design" },
+      ],
+      researchSections: [
+        { id: "cycle-overview", title: "What is Cycle POS", paragraphs: ["Cycle POS is a system for managing sales and accepting payments at points of sale. It supports product catalogs, sales and orders, different payment methods, and transaction tracking. Data syncs with the Cycle cloud dashboard, where merchants can manage devices, inventory, and reports."], image: cyclePosOverviewImage },
+        { id: "cycle-role", title: "My role", paragraphs: ["I redesigned key flows, rebuilt screen and state logic, updated the visual system, and established a more consistent component approach through the UI Kit.", "I also designed and delivered new tipping scenarios: default tips linked to a device and synced with the dashboard, tips as a separate entity in receipts and accounting, and their display in transaction details, reports, totals, and refunds. I worked through custom amounts, receipt printing, and a dashboard section for tip statistics and analytics.", "I also updated POS registration, contributed to inventory and product modifier flows, and made everyday operations clearer and faster."], image: cycleRoleUiKitImage },
+        { id: "cycle-redesign", title: "Why redesign?", paragraphs: ["Cycle POS was growing, and the number of workflows grew with it. The old interface could no longer keep up: core tasks were difficult to complete quickly and in a clear sequence. Sales, payments, receipts, orders, and catalogs needed simpler workflows.", "The design system also needed attention. The goal was to move away from disconnected screens and create a foundation for the product's next stage."] },
+        { id: "cycle-analysis", title: "Review of the existing solution", paragraphs: ["The interface had evolved over time, so screens looked and behaved differently. The hierarchy was unclear, some features and visual choices were outdated, and the product was designed for older screen sizes.", "The design files had also accumulated duplicates, old versions, and obsolete elements. This made it harder to find the right screen and maintain a consistent style. New tasks were solved separately even when many elements could have been reused."], image: cycleCurrentSolutionImage },
+        { id: "cycle-business", title: "Business goal", paragraphs: ["Make Cycle POS more useful in daily work and easier to develop. Staff need to complete operations quickly, while the team needs a shared system for building new features without repeatedly revisiting existing decisions."] },
+        { id: "cycle-mission", title: "User mission", paragraphs: ["Help store staff complete a sale with confidence: choose products, accept payment, issue a receipt, and find a transaction or process a refund when needed. The interface should keep them from losing time searching or second-guessing their next step."] },
+        { id: "cycle-success", title: "Success criterion", paragraphs: ["The main check is simple: can users complete core tasks on their own without getting confused?", "The old and new versions can be compared using these proposed criteria:"], table: { headers: ["What to check", "Proposed criterion"], rows: [
+          { label: "Simple sale of 1–3 items", description: "Median completion time of 45 seconds or less" },
+          { label: "Refund using a found receipt", description: "Median completion time of 90 seconds or less" },
+          { label: "Find a transaction by date and amount", description: "Median search time of 20 seconds or less" },
+          { label: "Unaided task completion", description: "At least 5 of 6 participants complete each task independently, without critical errors" },
+          { label: "Onboarding and device registration", description: "At least 5 of 6 complete setup independently in the planned 5–6 steps" },
+          { label: "Current screen sizes", description: "All key flows work on supported devices with no clipped text, overlapping elements, or inaccessible actions" },
+          { label: "UI Kit usage", description: "At least 90% of repeated elements on reviewed screens come from the UI Kit; exceptions are documented" },
+        ] } },
+        { id: "cycle-hypotheses", title: "Forming hypotheses", ordered: true, items: [
+          { description: "Breaking device registration and setup into clear steps will help users start working with the POS sooner." },
+          { description: "Giving sections and interface elements a consistent logic will make operations easier to find." },
+          { description: "Removing unnecessary steps from a sale will help cashiers complete payments faster and make fewer mistakes." },
+          { description: "Showing tips separately in receipts, totals, and refunds will make it easier to understand how the amount was calculated." },
+        ] },
+      ],
       introHeading: "Background",
       introRows: [
         [
