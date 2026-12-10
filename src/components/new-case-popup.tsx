@@ -47,7 +47,7 @@ export function NewCasePopup({ lang }: { lang: Lang }) {
         <div
           inert={!visible}
           aria-hidden={!visible}
-          className={`relative flex w-full items-start justify-between bg-white p-4 shadow-[0px_0px_16px_0px_rgba(0,0,0,0.06),0px_16px_32px_0px_rgba(0,0,0,0.04)] transition-[opacity,translate] duration-300 ease-out lg:w-[370px] ${
+          className={`relative flex w-full items-start justify-between bg-white p-4 shadow-[0px_0px_8px_0px_rgba(0,0,0,0.06),0px_16px_16px_0px_rgba(0,0,0,0.04)] transition-[opacity,translate] duration-300 ease-out lg:w-[370px] ${
             visible
               ? "pointer-events-auto translate-y-0 opacity-100"
               : "translate-y-4 opacity-0 lg:-translate-y-4"
@@ -75,19 +75,19 @@ export function NewCasePopup({ lang }: { lang: Lang }) {
                 className="absolute left-[-3px] top-3 size-[95px] max-w-none object-cover"
               />
             </span>
-            <span className="flex w-[187px] flex-col items-start gap-1.5 leading-normal text-body">
-              <span className="font-mono text-[10px] leading-[13px] tracking-[-0.3px] opacity-50">
+            <span className="flex w-[187px] flex-col items-start gap-1.5 text-body">
+              <span className="font-mono text-xs leading-[normal] tracking-[-0.36px] opacity-50">
                 {t.label}
               </span>
               <span className="flex flex-col gap-0.5">
-                <span className="font-sans text-xs font-medium tracking-[-0.12px]">
+                <span className="max-w-[157px] font-sans text-xs font-medium leading-[normal] tracking-[-0.12px]">
                   {t.title}
                 </span>
-                <span className="font-mono text-[10px] leading-[13px] tracking-[-0.3px]">
+                <span className="font-mono text-xs leading-[normal] tracking-[-0.36px]">
                   {t.description}
                 </span>
               </span>
-              <span className="font-mono text-[10px] leading-[13px] tracking-[-0.3px] text-main group-hover:underline">
+              <span className="font-mono text-xs leading-[normal] tracking-[-0.36px] text-main group-hover:underline">
                 {t.cta}
               </span>
             </span>
