@@ -1,5 +1,5 @@
-import { CaseCard } from "@/components/case-card";
 import { Hero } from "@/components/hero";
+import { HomeCases } from "@/components/home-cases";
 import { MobileCharacter } from "@/components/mobile-character";
 import { NewCasePopup } from "@/components/new-case-popup";
 import { PinnedCharacter } from "@/components/pinned-character";
@@ -7,7 +7,7 @@ import { ProfileAvatar } from "@/components/profile-avatar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getContent } from "@/data/cases";
-import { ui, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 
 export function HomeView({ lang }: { lang: Lang }) {
   const { cases, profile } = getContent(lang);
@@ -36,16 +36,7 @@ export function HomeView({ lang }: { lang: Lang }) {
               </div>
             </section>
 
-            <section className="max-w-[705px]">
-              <h2 className="font-sans text-4xl font-medium tracking-tight text-body">
-                {ui[lang].casesHeading}
-              </h2>
-              <div className="mt-12 flex flex-col gap-8">
-                {cases.map((item) => (
-                  <CaseCard key={item.slug} item={item} lang={lang} />
-                ))}
-              </div>
-            </section>
+            <HomeCases cases={cases} lang={lang} />
           </div>
 
           <div className="relative hidden lg:block">
