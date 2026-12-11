@@ -31,7 +31,7 @@ export function CaseSectionNavigation({ items, lang }: { items: CaseNavigationIt
       href={`#${item.id}`}
       aria-current={active === item.id ? "location" : undefined}
       onClick={() => setOpen(false)}
-      className={`block py-1 text-sm leading-6 underline decoration-1 underline-offset-2 transition-opacity hover:opacity-100 ${active === item.id ? "text-body opacity-100" : "text-body opacity-65"}`}
+      className={`block text-sm leading-6 tracking-[-0.42px] transition-opacity hover:opacity-100 lg:text-base lg:leading-[normal] lg:tracking-[-0.48px] ${active === item.id ? "text-body opacity-100 lg:underline lg:decoration-1 lg:underline-offset-[20%]" : "text-body opacity-60 no-underline"}`}
     >
       {item.label}
     </a>
@@ -41,7 +41,7 @@ export function CaseSectionNavigation({ items, lang }: { items: CaseNavigationIt
     <>
       <nav aria-label={lang === "ru" ? "Навигация по кейсу" : "Case navigation"} className="hidden self-stretch lg:block">
         <div className="sticky top-[132px] max-h-[calc(100vh-156px)] overflow-y-auto">
-          {links}
+          <div className="flex flex-col gap-4">{links}</div>
         </div>
       </nav>
       <div className="sticky top-[72px] z-[15] lg:hidden">
