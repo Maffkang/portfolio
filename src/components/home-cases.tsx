@@ -15,7 +15,7 @@ export function HomeCases({ cases, lang }: { cases: CaseItem[]; lang: Lang }) {
 
   return (
     <section className="max-w-[705px]">
-      <div role="tablist" aria-label={lang === "ru" ? "Направление кейсов" : "Case category"} className="flex items-start gap-8">
+      <div role="tablist" aria-label={lang === "ru" ? "Направление кейсов" : "Case category"} className="flex items-start gap-4 sm:gap-8">
         {(["product", "communication"] as const).map((value) => {
           const selected = category === value;
           const label = value === "product"
@@ -31,7 +31,7 @@ export function HomeCases({ cases, lang }: { cases: CaseItem[]; lang: Lang }) {
               aria-selected={selected}
               aria-controls="home-cases-panel"
               onClick={() => setCategory(value)}
-              className={`border-b pb-1 text-2xl font-medium leading-normal tracking-[-1.08px] transition-opacity sm:text-4xl ${selected ? "border-body text-body opacity-100" : "border-transparent text-body opacity-30"}`}
+              className={`border-b pb-1 text-[28px] font-medium leading-normal tracking-[-0.84px] transition-opacity sm:text-4xl sm:tracking-[-1.08px] ${selected ? "border-body text-body opacity-100" : "border-transparent text-body opacity-30"}`}
             >
               {label}
             </button>

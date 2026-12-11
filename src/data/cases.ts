@@ -159,6 +159,7 @@ type Content = {
     legalName: string;
     greeting: string;
     bio: string;
+    mobileBio: string;
     footerThanks: string;
   };
   cases: CaseItem[];
@@ -377,6 +378,7 @@ const ruContent: Content = {
     legalName: "Марченко Андрей",
     greeting: "Привет! Меня зовут Марченко Андрей",
     bio: "Цифровой дизайнер с 5 годами опыта в fintech и IT. Работаю на стыке дизайна и продукта, давно убеждён, что хороший дизайнер понимает дизайн как совокупность навыков, инструментов, концепций и практик и способен выполнять любую работу: как продуктовую, так и коммуникационную. Именно по этому принципу я и работал всю карьеру: успел поработать с криптосервисами, платёжными системами и эквайрингом, запускал MVP за считаные недели, строил дизайн-системы на 150+ экранов. Также закрывал коммуникационные задачи в CROC: конференции на 400–600 слайдов, фирменный стиль, ивент-графика, полиграфия. Работал с командами из России, Европы и ЮАР.",
+    mobileBio: "Я дизайнер цифровых продуктов с 5 годами опыта в fintech и IT. Работал с командами из Европы и ЮАР. Работаю на стыке дизайна и продукта, думаю, что дизайнер — это профессионал, который понимает дизайн как совокупность навыков и инструментов, концепций и практик и способен выполнять как продуктовые, так и коммуникационные задачи.",
     footerThanks: "Спасибо за просмотр!",
   },
   cases: [
@@ -713,7 +715,7 @@ const ruContent: Content = {
         approachParagraphs: [
           "Выстроил личную систему производства: шаблоны, компонентная база, единые принципы адаптации под разные бренды. Это сократило время на типовые задачи и освободило голову для нетиповых. На конференциях работал по жёсткому плану: разбивка по блокам и приоритет экранов по видимости. На продукте вёл полный цикл от исследования до передачи в разработку, без дизайн-лида над собой.",
         ],
-        resultTitle: "Результат",
+        resultTitle: "Вывод",
         stats: crocApproachResultStats,
       },
       portfolioSection: {
@@ -789,6 +791,7 @@ const enContent: Content = {
     legalName: "Marchenko Andrey",
     greeting: "Hi! I'm Andrey Marchenko",
     bio: "Digital designer with 5 years of experience in fintech and IT. I work at the intersection of design and product, and I've long believed that a designer is a professional who understands design as a combination of skills and tools, concepts, and practices, and is capable of doing any kind of work, whether product or communication design. That's the principle I've followed throughout my career: I've worked with crypto services, payment systems and acquiring, launched MVPs in a matter of weeks, and built design systems spanning 150+ screens. I've also handled communication work at CROC: conferences with 400–600 slides, brand identity, event graphics, and print. I've worked with teams from Russia, Europe, and South Africa.",
+    mobileBio: "I'm a digital product designer with 5 years of experience in fintech and IT. I've worked with teams across Europe and South Africa. I work at the intersection of design and product, and believe designers need a broad set of skills, tools, concepts, and practices to handle both product and communication design.",
     footerThanks: "Thank you for viewing!",
   },
   cases: [
@@ -1125,7 +1128,7 @@ const enContent: Content = {
         approachParagraphs: [
           "I built a personal production system: templates, a component base, and unified principles for adapting to different brands. This cut the time spent on routine tasks and freed up headspace for the non-routine ones. For conferences, I worked to a strict block-by-block plan and prioritized screens by visibility. For the product, I ran the full cycle from research to handoff, with no design lead above me.",
         ],
-        resultTitle: "Result",
+        resultTitle: "Conclusion",
         stats: crocApproachResultStatsEn,
       },
       portfolioSection: {
