@@ -26,7 +26,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
   const path = `/cases/${slug}`;
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-surface font-sans text-body">
+    <div className={`flex min-h-screen flex-col overflow-x-clip font-sans text-body ${detail?.navigation ? "bg-white" : "bg-surface"}`}>
       <SiteHeader lang={lang} path={path} />
       {detail ? (
         <main className="relative flex-1">
@@ -47,13 +47,13 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
                       {section.paragraphs && (
                         <div className="flex flex-col gap-2 bg-[#fafafa] p-4">
                           {section.paragraphs.map((paragraph, index) => (
-                            <p key={index} className="font-sans text-sm leading-relaxed tracking-tight text-body/80">{paragraph}</p>
+                            <p key={index} className="font-sans text-base leading-relaxed tracking-tight text-body/80">{paragraph}</p>
                           ))}
                         </div>
                       )}
                       {section.table && (
                         <div className="overflow-x-auto bg-[#fafafa] p-2 sm:p-4">
-                          <table className="w-full min-w-[520px] table-fixed border-collapse text-left text-xs tracking-tight text-body/85 sm:min-w-0 sm:text-sm">
+                          <table className="w-full min-w-[520px] table-fixed border-collapse text-left text-base tracking-tight text-body/85 sm:min-w-0">
                             <colgroup><col className="w-[42%]" /><col className="w-[58%]" /></colgroup>
                             <thead><tr className="border-b border-black/15"><th className="px-2 py-3 font-medium sm:px-3">{section.table.headers[0]}</th><th className="px-2 py-3 font-medium sm:px-3">{section.table.headers[1]}</th></tr></thead>
                             <tbody>{section.table.rows.map((row, index) => <tr key={index} className="border-b border-black/10 last:border-b-0"><th scope="row" className="px-2 py-3 align-top font-normal sm:px-3">{row.label}</th><td className="px-2 py-3 align-top sm:px-3">{row.description}</td></tr>)}</tbody>
@@ -61,7 +61,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
                         </div>
                       )}
                       {section.items && (section.ordered ? (
-                        <ol className="list-decimal space-y-2 bg-[#fafafa] py-4 pl-10 pr-4 text-sm leading-relaxed tracking-tight text-body/80">
+                        <ol className="list-decimal space-y-2 bg-[#fafafa] py-4 pl-10 pr-4 text-base leading-relaxed tracking-tight text-body/80">
                           {section.items.map((entry, index) => <li key={index} className="pl-1">{entry.description}</li>)}
                         </ol>
                       ) : (
@@ -69,7 +69,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
                           {section.items.map((entry, index) => (
                             <article key={index} className="flex flex-col gap-2 bg-[#fafafa] p-4">
                               {entry.label && <h3 className="text-sm font-medium text-body">{entry.label}</h3>}
-                              <p className="text-sm leading-relaxed text-body/70">{entry.description}</p>
+                              <p className="text-base leading-relaxed text-body/70">{entry.description}</p>
                             </article>
                           ))}
                         </div>
