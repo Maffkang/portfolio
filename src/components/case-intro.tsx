@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ZoomableImage } from "@/components/image-lightbox";
 import type { CaseTextCard } from "@/data/cases";
 
 function IntroCard({ card }: { card: CaseTextCard }) {
@@ -26,7 +26,7 @@ function IntroCard({ card }: { card: CaseTextCard }) {
           className="relative w-full"
           style={{ aspectRatio: `${card.image.width} / ${card.image.height}` }}
         >
-          <Image src={card.image.src} alt="" fill className="object-cover" />
+          <ZoomableImage src={card.image.src} alt="" fill className="object-cover" />
         </div>
       )}
     </div>

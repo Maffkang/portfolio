@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { ZoomableImage } from "@/components/image-lightbox";
 import { ChevronRightIcon } from "@/components/icons/chevron-right";
 import type {
   CaseImage,
@@ -35,7 +35,7 @@ function GridImages({
           className="relative w-full"
           style={{ aspectRatio: `${image.width} / ${image.height}` }}
         >
-          <Image src={image.src} alt="" fill className="object-cover" />
+          <ZoomableImage src={image.src} alt="" fill className="object-cover" />
         </div>
       ))}
     </div>
@@ -50,7 +50,7 @@ function LongreadImages({ images }: { images: CaseImage[] }) {
           key={index}
           className="relative aspect-[168/238] w-full overflow-hidden bg-white lg:aspect-[312/542] lg:w-[312px] lg:flex-1"
         >
-          <Image
+          <ZoomableImage
             src={image.src}
             alt=""
             fill
@@ -78,7 +78,7 @@ function PrintImages({
             className="relative w-full lg:flex-1"
             style={{ aspectRatio: `${image.width} / ${image.height}` }}
           >
-            <Image src={image.src} alt="" fill className="object-cover" />
+            <ZoomableImage src={image.src} alt="" fill className="object-cover" />
           </div>
         ))}
       </div>
@@ -89,7 +89,7 @@ function PrintImages({
             className="relative w-full"
             style={{ aspectRatio: `${image.width} / ${image.height}` }}
           >
-            <Image src={image.src} alt="" fill className="object-cover" />
+            <ZoomableImage src={image.src} alt="" fill className="object-cover" />
           </div>
         ))}
       </div>

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { ImageLightboxProvider, ZoomableImage } from "@/components/image-lightbox";
 import { CaseHero } from "@/components/case-hero";
 import { CaseIntro } from "@/components/case-intro";
 import { CaseSolution } from "@/components/case-solution";
@@ -28,6 +28,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
   return (
     <div className={`flex min-h-screen flex-col overflow-x-clip font-sans text-body ${detail?.navigation ? "bg-white" : "bg-surface"}`}>
       <SiteHeader lang={lang} path={path} />
+      <ImageLightboxProvider>
       {detail ? (
         <main className="relative flex-1">
           <div className="pointer-events-none absolute inset-0 z-10">
@@ -76,7 +77,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
                       ))}
                       {section.image && (
                         <div className="relative w-full overflow-hidden bg-[#fafafa]" style={{ aspectRatio: `${section.image.width} / ${section.image.height}` }}>
-                          <Image src={section.image.src} alt="" fill sizes="(max-width: 1024px) 100vw, 900px" className="object-cover" />
+                          <ZoomableImage src={section.image.src} alt="" fill sizes="(max-width: 1024px) 100vw, 900px" className="object-cover" />
                         </div>
                       )}
                     </section>
@@ -143,6 +144,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
           </Link>
         </main>
       )}
+      </ImageLightboxProvider>
       <SiteFooter lang={lang} />
     </div>
   );

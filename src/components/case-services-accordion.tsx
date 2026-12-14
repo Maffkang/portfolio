@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { ZoomableImage } from "@/components/image-lightbox";
 import { ChevronRightIcon } from "@/components/icons/chevron-right";
 import type { CaseAccordionItem } from "@/data/cases";
 
@@ -57,7 +57,7 @@ export function CaseServicesAccordion({
                           flexBasis: 0,
                         }}
                       >
-                        <Image
+                        <ZoomableImage
                           src={image.src}
                           alt=""
                           fill

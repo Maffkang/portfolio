@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ZoomableImage } from "@/components/image-lightbox";
 import type { CaseImage } from "@/data/cases";
 
 export function CaseSolution({
@@ -25,7 +25,7 @@ export function CaseSolution({
           className="relative w-full lg:h-[348px] lg:w-[665px] lg:shrink-0"
           style={{ aspectRatio: `${image.width} / ${image.height}` }}
         >
-          <Image src={image.src} alt="" fill className="object-cover" />
+          <ZoomableImage src={image.src} alt="" fill className="object-cover" />
         </div>
       </div>
       <div className="h-px w-full bg-grey" />
