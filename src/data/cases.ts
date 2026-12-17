@@ -387,7 +387,7 @@ const ruContent: Content = {
       title: "Cycle (Acquire POS)",
       description:
         "Я работал на пересечении продуктовой команды, разработки и бизнес-направления. Взаимодействовал с продакт-менеджерами, backend и embedded-разработчиками, а также с участниками, отвечающими за платёжную инфраструктуру.",
-      tags: ["UX/UI", "Product design", "Fintech"],
+      tags: ["UX/UI", "Fintech", "Product design"],
       cover: cycleCover,
     },
     {
@@ -800,7 +800,7 @@ const enContent: Content = {
       title: "Cycle (Acquire POS)",
       description:
         "I worked at the intersection of the product team, development, and business side. I interacted with product managers, backend and embedded developers, as well as people responsible for the payment infrastructure.",
-      tags: ["UX/UI", "Product design", "Fintech"],
+      tags: ["UX/UI", "Fintech", "Product design"],
       cover: cycleCover,
     },
     {

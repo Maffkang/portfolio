@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { getContent } from "@/data/cases";
-import type { Lang } from "@/lib/i18n";
+import { localizedPath, type Lang } from "@/lib/i18n";
 
 export function SiteFooter({ lang }: { lang: Lang }) {
   const { cases, profile, socialLinks } = getContent(lang);
@@ -21,7 +22,11 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               </p>
               <ul className="flex flex-col gap-2 font-sans text-sm tracking-tight text-body">
                 {cases.map((item) => (
-                  <li key={item.slug}>{item.title}</li>
+                  <li key={item.slug}>
+                    <Link href={localizedPath(lang, `/cases/${item.slug}`)} className="transition-colors hover:text-main hover:underline focus-visible:underline">
+                      {item.title}
+                    </Link>
+                  </li>
                 ))}
               </ul>
             </div>

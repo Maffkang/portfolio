@@ -28,7 +28,7 @@ export function CaseCard({ item, lang }: { item: CaseItem; lang: Lang }) {
           </p>
         </div>
         <div className="flex items-end justify-between gap-4">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex max-w-[246px] flex-wrap gap-1.5">
             {item.tags.map((tag) => (
               <span
                 key={tag}
