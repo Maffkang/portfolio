@@ -1,0 +1,33 @@
+name: Deploy to Deploya
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploya-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOYA_TOKEN: ${{ secrets.DEPLOYA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish to Deploya
+        if: env.DEPLOYA_TOKEN != ''
+        run: npx --yes @deploya-app/cli@0.2.7 deploy --dir out --prod --project 4799
+      - name: Explain missing token
+        if: env.DEPLOYA_TOKEN == ''
+        run: echo '::warning::Set the DEPLOYA_TOKEN repository secret to enable Deploya publication.'
