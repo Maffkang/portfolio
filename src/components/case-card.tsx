@@ -15,7 +15,7 @@ export function CaseCard({ item, lang }: { item: CaseItem; lang: Lang }) {
           src={item.cover}
           alt={item.title}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className={`object-cover transition-transform duration-300 group-hover:scale-105 ${item.slug === "cycle" ? "object-[24%_center]" : "object-center"}`}
         />
       </div>
       <div className="flex flex-1 flex-col justify-between gap-4 px-2 pb-2 pt-4 sm:gap-6 sm:px-0 sm:py-4">
