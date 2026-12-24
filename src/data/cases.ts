@@ -444,9 +444,6 @@ const ruContent: Content = {
         { id: "cycle-mission", title: "Миссия для пользователя", paragraphs: ["Сотрудник торговой точки должен спокойно провести продажу: выбрать товары, принять оплату, выдать чек и при необходимости найти операцию или оформить возврат. Интерфейс должен помогать ему не терять время на поиски и сомнения."] },
         { id: "cycle-success", title: "Критерий успеха", paragraphs: ["Главная проверка простая: сможет ли пользователь самостоятельно выполнить основные операции и не запутается ли по пути.", "Для этого можно сравнить старую и новую версии:"], table: { headers: ["Что проверяем", "Предлагаемый критерий"], rows: [
           { label: "Простая продажа 1–3 товаров", description: "Медианное время до 45 секунд" },
-          { label: "Возврат по найденному чеку", description: "Медианное время до 90 секунд" },
-          { label: "Поиск операции по дате и сумме", description: "Медианное время до 20 секунд" },
-          { label: "Сценарий без подсказок", description: "Не менее 5 из 6 участников завершают каждую задачу самостоятельно, без критических ошибок" },
           { label: "Онбординг и регистрация устройства", description: "Не менее 5 из 6 проходят сценарий самостоятельно; путь укладывается в предусмотренные 5–6 шагов" },
           { label: "Актуальные экраны", description: "Все ключевые сценарии проверены на поддерживаемых устройствах; нет обрезанного текста, перекрытых элементов и недоступных действий" },
           { label: "Использование UI Kit", description: "Не менее 90% повторяющихся элементов на проверенных экранах взяты из UI Kit; исключения зафиксированы" },
@@ -857,9 +854,6 @@ const enContent: Content = {
         { id: "cycle-mission", title: "User mission", paragraphs: ["Help store staff complete a sale with confidence: choose products, accept payment, issue a receipt, and find a transaction or process a refund when needed. The interface should keep them from losing time searching or second-guessing their next step."] },
         { id: "cycle-success", title: "Success criterion", paragraphs: ["The main check is simple: can users complete core tasks on their own without getting confused?", "The old and new versions can be compared using these proposed criteria:"], table: { headers: ["What to check", "Proposed criterion"], rows: [
           { label: "Simple sale of 1–3 items", description: "Median completion time of 45 seconds or less" },
-          { label: "Refund using a found receipt", description: "Median completion time of 90 seconds or less" },
-          { label: "Find a transaction by date and amount", description: "Median search time of 20 seconds or less" },
-          { label: "Unaided task completion", description: "At least 5 of 6 participants complete each task independently, without critical errors" },
           { label: "Onboarding and device registration", description: "At least 5 of 6 complete setup independently in the planned 5–6 steps" },
           { label: "Current screen sizes", description: "All key flows work on supported devices with no clipped text, overlapping elements, or inaccessible actions" },
           { label: "UI Kit usage", description: "At least 90% of repeated elements on reviewed screens come from the UI Kit; exceptions are documented" },
