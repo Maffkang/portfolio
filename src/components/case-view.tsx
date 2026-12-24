@@ -43,7 +43,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
                 <CaseSectionNavigation items={detail.navigation} lang={lang} />
                 <div className="flex min-w-0 flex-col gap-14 lg:gap-[72px]">
                   {detail.researchSections.map((section) => (
-                    <section key={section.id} id={section.id} className="scroll-mt-28 flex flex-col gap-6 lg:scroll-mt-36 lg:gap-8">
+                    <section key={section.id} id={section.id} className="scroll-mt-32 flex flex-col gap-6 lg:scroll-mt-36 lg:gap-8">
                       <h2 className="font-sans text-xl font-medium tracking-tight text-body lg:text-4xl">{section.title}</h2>
                       {section.paragraphs && (
                         <div className="flex flex-col gap-2 bg-[#fafafa] p-4">
@@ -82,7 +82,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
                       )}
                     </section>
                   ))}
-                  <div id="cycle-design" className="scroll-mt-28 lg:scroll-mt-36">
+                  <div id="cycle-design" className="scroll-mt-32 lg:scroll-mt-36">
                     {detail.accordionItems && <CaseServicesAccordion heading={lang === "ru" ? "Дизайн обновленной версии" : "Updated design"} items={detail.accordionItems} tone="subtle" />}
                   </div>
                 </div>

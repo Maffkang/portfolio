@@ -1,12 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import type { CaseNavigationItem } from "@/data/cases";
 import type { Lang } from "@/lib/i18n";
 
 export function CaseSectionNavigation({ items, lang }: { items: CaseNavigationItem[]; lang: Lang }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(items[0]?.id ?? "");
+  const menuRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!menuRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
 
   useEffect(() => {
     const sections = items
@@ -30,8 +41,11 @@ export function CaseSectionNavigation({ items, lang }: { items: CaseNavigationIt
       key={item.id}
       href={`#${item.id}`}
       aria-current={active === item.id ? "location" : undefined}
-      onClick={() => setOpen(false)}
-      className={`block text-sm leading-6 tracking-[-0.42px] transition-opacity hover:opacity-100 lg:text-base lg:leading-[normal] lg:tracking-[-0.48px] ${active === item.id ? "text-body opacity-100 lg:underline lg:decoration-1 lg:underline-offset-[20%]" : "text-body opacity-60 no-underline"}`}
+      onClick={() => {
+        setActive(item.id);
+        setOpen(false);
+      }}
+      className={`block py-2 text-xs leading-4 tracking-[-0.03em] text-body transition-opacity hover:opacity-100 lg:py-0 lg:text-base lg:leading-[normal] ${active === item.id ? "lg:underline lg:decoration-1 lg:underline-offset-[20%]" : "opacity-70 lg:opacity-60"}`}
     >
       {item.label}
     </a>
@@ -44,22 +58,36 @@ export function CaseSectionNavigation({ items, lang }: { items: CaseNavigationIt
           <div className="flex flex-col gap-4">{links}</div>
         </div>
       </nav>
-      <div className="sticky top-[72px] z-[15] lg:hidden">
-        <nav aria-label={lang === "ru" ? "Навигация по кейсу" : "Case navigation"} className="relative bg-white">
+      <div className="sticky top-[73px] z-[15] lg:hidden">
+        <nav
+          ref={menuRef}
+          aria-label={lang === "ru" ? "Навигация по кейсу" : "Case navigation"}
+          className="relative w-fit"
+          onKeyDown={(event) => {
+            if (open && event.key === "Escape") {
+              setOpen(false);
+              menuRef.current?.querySelector("button")?.focus();
+            }
+          }}
+        >
           <button
             type="button"
             aria-expanded={open}
             aria-controls="case-mobile-navigation"
             onClick={() => setOpen((value) => !value)}
-            className="flex w-full items-center justify-between px-4 py-3 text-sm text-body"
+            className="flex items-start gap-1.5 bg-white p-2 text-base leading-[21px] tracking-[-0.03em] text-body"
           >
             {lang === "ru" ? "Навигация" : "Navigation"}
-            <svg className={`size-4 transition-transform duration-200 ${open ? "rotate-90" : "rotate-0"}`} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Image
+              src="/images/cycle-nav-chevron.svg"
+              width={24}
+              height={24}
+              alt=""
+              className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-0" : "-rotate-90"}`}
+            />
           </button>
-          <div id="case-mobile-navigation" hidden={!open} className="absolute left-0 top-full z-20 mt-1 max-h-[55vh] w-[205px] max-w-full overflow-y-auto bg-white p-4 shadow-sm">
-            {links}
+          <div id="case-mobile-navigation" hidden={!open} className="absolute left-0 top-full mt-1 max-h-[calc(100dvh-133px)] w-[205px] max-w-[calc(100vw-32px)] overflow-y-auto overscroll-contain bg-white p-4 shadow-[0_0_8px_#0000000f,0_16px_16px_#0000000a]">
+            <div className="flex flex-col gap-1">{links}</div>
           </div>
         </nav>
       </div>

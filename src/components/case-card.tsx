@@ -23,7 +23,7 @@ export function CaseCard({ item, lang }: { item: CaseItem; lang: Lang }) {
           <h3 className="font-sans text-xl font-medium tracking-tight text-body">
             {item.title}
           </h3>
-          <p className="font-sans text-xs leading-relaxed tracking-tight text-body/80 sm:text-sm">
+          <p className="text-base leading-[21px] tracking-[-0.03em] text-body">
             {item.description}
           </p>
         </div>

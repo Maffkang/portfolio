@@ -28,10 +28,10 @@ export function HomeView({ lang }: { lang: Lang }) {
                 <h2 className="font-sans text-xl font-medium tracking-tight text-body">
                   {profile.greeting}
                 </h2>
-                <p className="font-sans text-sm leading-relaxed tracking-tight text-body/80 sm:hidden">
+                <p className="text-base leading-[21px] tracking-[-0.03em] text-body/80 sm:hidden">
                   {profile.mobileBio}
                 </p>
-                <p className="hidden font-sans text-sm leading-relaxed tracking-tight text-body/80 sm:block">
+                <p className="hidden text-base leading-[21px] tracking-[-0.03em] text-body/80 sm:block">
                   {profile.bio}
                 </p>
               </div>

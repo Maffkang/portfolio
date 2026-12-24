@@ -20,8 +20,8 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-20">
-      <div className="mx-4 mt-5 flex items-center justify-between gap-4 bg-white p-2 backdrop-blur-[7.5px] lg:hidden">
-        <div className="flex items-center gap-2">
+      <div className="mx-4 mt-5 flex min-h-[49px] items-center justify-between gap-1 bg-white p-2 backdrop-blur-[7.5px] min-[380px]:gap-4 lg:hidden">
+        <div className="flex items-center gap-2 max-[380px]:[&>a]:px-2">
           <Link
             href={switchHref}
             className="bg-main px-4 py-1.5 font-mono text-sm tracking-tight text-white"
