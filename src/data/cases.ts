@@ -248,7 +248,9 @@ const cycleAccordionImages = {
   onboarding: [{ src: "/images/cases/cycle/onboarding.webp", width: 1600, height: 1266 }],
   transactions: [{ src: "/images/cases/cycle/transactions.webp", width: 1600, height: 1246 }],
   freeSale: [{ src: "/images/cases/cycle/free-sale.webp", width: 1600, height: 668 }],
-  catalog: [{ src: "/images/cases/cycle/catalog.webp", width: 1600, height: 1514 }],
+  catalog: [{ src: "/images/cases/cycle/catalog.webp", width: 2214, height: 2094 }],
+  receiptEditor: [{ src: "/images/cases/cycle/receipt-editor.webp", width: 2508, height: 2112 }],
+  receipts: [{ src: "/images/cases/cycle/receipts.webp", width: 2619, height: 1977 }],
 };
 
 const zippyFlowImage: CaseImage = {
@@ -524,13 +526,13 @@ const ruContent: Content = {
           title: "Формирование и редактирование чеков",
           description:
             "Спроектировал и отрисовал экраны добавления товаров в чек, упростив процесс формирования и минимизировав лишние действия пользователя.",
-          images: cycleAccordionImages.onboarding,
+          images: cycleAccordionImages.receiptEditor,
         },
         {
-          title: "Работа с заказами",
+          title: "Работа с чеками",
           description:
-            "Переработал интерфейс работы с заказами: спроектировал ключевые сценарии создания, редактирования и управления заказами. Упростил логику и структуру экранов, чтобы ускорить работу пользователя и снизить количество ошибок.",
-          images: cycleAccordionImages.onboarding,
+            "Переработал интерфейс работы с чеками: спроектировал ключевые сценарии создания, редактирования. Упростил логику и структуру экранов, чтобы ускорить работу пользователя и снизить количество ошибок.",
+          images: cycleAccordionImages.receipts,
         },
       ],
       resultStatsSection: {
@@ -934,13 +936,13 @@ const enContent: Content = {
           title: "Creating and editing receipts",
           description:
             "I designed and illustrated screens for adding products to receipts, simplifying the creation process and minimizing unnecessary user actions.",
-          images: cycleAccordionImages.onboarding,
+          images: cycleAccordionImages.receiptEditor,
         },
         {
-          title: "Working with orders",
+          title: "Working with receipts",
           description:
-            "I redesigned the interface for working with orders: designed key scenarios for creating, editing, and managing orders. I simplified the logic and structure of screens to speed up user work and reduce errors.",
-          images: cycleAccordionImages.onboarding,
+            "I redesigned the main flows for creating and editing receipts. I simplified the steps and screen layouts so staff could work faster and make fewer mistakes.",
+          images: cycleAccordionImages.receipts,
         },
       ],
       resultStatsSection: {
